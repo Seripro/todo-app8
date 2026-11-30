@@ -31,6 +31,9 @@ function App() {
   const handleAdd = async () => {
     const rawRes = await fetch(BASE_URL, {
       method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({ title: title }),
     });
     const res = await rawRes.json();
