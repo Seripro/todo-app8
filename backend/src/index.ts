@@ -2,7 +2,6 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import "dotenv/config";
-import { drizzle } from "drizzle-orm/mysql2";
 import { todosTable } from "./db/schema.js";
 import { eq } from "drizzle-orm";
 import { zValidator } from "@hono/zod-validator";
@@ -11,8 +10,7 @@ import {
   TodoIdSchema,
   UpdateTodoSchema,
 } from "./TodoSchemas.js";
-
-const db = drizzle(process.env.DATABASE_URL!);
+import { db } from "./db/db.js";
 
 const app = new Hono();
 
