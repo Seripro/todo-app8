@@ -54,9 +54,12 @@ app.post(
         completed: false,
         createdAt: new Date(),
       };
-      const id = await db.insert(todosTable).values(newTodo).$returningId();
+      const [inserted] = await db
+        .insert(todosTable)
+        .values(newTodo)
+        .$returningId();
       const created = {
-        id: id,
+        id: inserted.id,
         ...newTodo,
       };
       return c.json(created, 201);
