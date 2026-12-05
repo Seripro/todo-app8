@@ -14,6 +14,8 @@ services:
     build: ./backend
     environment:
       DATABASE_URL: mysql://user:password@db:3306/mydatabase
+      BETTER_AUTH_SECRET: ZthPBY7EotnaFalRw6q2SOL4aN0nOxzp
+      BETTER_AUTH_URL: http://localhost:3000
     container_name: api
     ports:
       - "3000:3000"
